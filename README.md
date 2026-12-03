@@ -1,4 +1,4 @@
-<file_block>
+
 ```markdown name=README.md url=https://github.com/Vasilis-git/Fedora-KDE-check-for-reboot/blob/main/README.md
 # Fedora-KDE-check-for-reboot
 
