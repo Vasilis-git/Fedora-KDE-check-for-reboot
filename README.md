@@ -1,75 +1,59 @@
-
-```markdown name=README.md url=https://github.com/Vasilis-git/Fedora-KDE-check-for-reboot/blob/main/README.md
 # Fedora-KDE-check-for-reboot
 
-A lightweight shell utility for checking whether a Fedora system needs:
-
-- A reboot
-- A logout and login
-- A restart of affected services
-- Discover updates while avoiding the Discover application entirely
+A lightweight Bash utility that checks which maintenance actions Fedora KDE requires after system updates—such without opening Discover.
 
 ## Features
 
-- Uses Fedora system-maintenance indicators to detect pending actions
-- Works in KDE Plasma environments
-- Provides clear status information for the user
-- Suitable for terminal-focused workflows
+- Detects pending reboots
+- Identifies user sessions requiring logout/login
+- Lists services that should be restarted
+- Works from a terminal or keyboard shortcut
+- Designed for Fedora KDE Plasma
+- Avoids launching Discover
 
 ## Requirements
 
 - Fedora Linux
-- A Bash-compatible shell
-- KDE Plasma (recommended)
-- Appropriate system permissions for the checks performed
+- Bash
+- KDE Plasma
+- `pkexec` or another configured privilege mechanism
+- Standard Fedora maintenance indicators, such as `needs-restarting`
 
 ## Installation
-
-Clone the repository:
 
 ```bash
 git clone https://github.com/Vasilis-git/Fedora-KDE-check-for-reboot.git
 cd Fedora-KDE-check-for-reboot
-```
-
-Make the script executable:
-
-```bash
 chmod +x check-for-reboot.sh
 ```
 
-Replace `check-for-reboot.sh` with the script’s actual filename if it differs.
-
 ## Usage
 
-Run the script from a terminal:
+Run directly:
 
 ```bash
 ./check-for-reboot.sh
 ```
 
-Example output and required administrator privileges will vary depending on the detected system state and installed packages.
+## What it Checks
 
-## What it checks
+- **Reboot:** Kernel or critical system components were updated
+- **Logout/login:** Desktop or graphical components changed
+- **Services:** Running services use outdated or replaced libraries
+- **No action:** No pending maintenance was detected
 
-Depending on the implementation and available packages, the script may report:
-
-- **Reboot required:** The kernel or system components were updated
-- **Logout/login recommended:** Some desktop or graphical components changed
-- **Services to restart:** Running services use outdated or replaced libraries
-- **No action needed:** The system does not currently report pending maintenance
+Results depend on the Fedora packages and system tools available.
 
 ## Contributing
 
-Issues and pull requests are welcome. Before submitting changes, please test the script on a Fedora system and include an explanation of:
+Pull requests are welcome. When reporting a bug or proposing a change, include:
 
-- The problem being addressed
-- The expected behavior
-- The Fedora and KDE Plasma versions used
-- Any commands or configuration required for testing
+- The problem and expected behavior
+- Your Fedora and KDE Plasma versions
+- Relevant command output
+- Steps for reproducing the issue
+- Any required testing configuration
 
 ## License
 
-Add a license to clarify how the project may be used, modified, and redistributed.
-```
-</file_block>
+No license is currently specified. Add a license before using this project in distribution or contributions.
